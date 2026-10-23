@@ -1,0 +1,19 @@
+[
+    {
+        "url": "https://raw.githubusercontent.com/AC321-beep/AdFree/builds/adfree.cs3",
+        "status": 1,
+        "version": 4,
+        "name": "adfree",
+        "internalName": "adfree",
+        "authors": [
+            "AC321-beep"
+        ],
+        "description": "Blocks pop-up.",
+        "fileSize": 27709,
+        "repositoryUrl": "https://github.com/AC321-beep/AdFree",
+        "language": "en",
+        "iconUrl": "https://raw.githubusercontent.com/AC321-beep/AdFree/master/adfree/Icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-cb143f0474974624f4b3318a5e44a2ce62b9ab75482713e470e70c28ca204a9a"
+    }
+]
