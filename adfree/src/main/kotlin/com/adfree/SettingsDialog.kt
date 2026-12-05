@@ -48,21 +48,40 @@ class SettingsDialog(
             setTextColor(Color.parseColor("#909090"))
         })
 
-        AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        val logToggle = Switch(activity).apply {
+            text = "Verbose debugging (Logcat)"
+            isChecked = FilterStore.verboseLogging
+            setTextColor(Color.WHITE)
+            textSize = 15f
+            setPadding(0, dp(16, activity), 0, dp(4, activity))
+        }
+        container.addView(logToggle)
+
+        container.addView(TextView(activity).apply {
+            text = "Check Logcat (tag: AdFree) for background scanning details."
+            textSize = 12f
+            setTextColor(Color.parseColor("#909090"))
+        })
+
+        val dialog = AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setView(ScrollView(activity).apply { addView(container) })
             .setPositiveButton("Save") { _, _ ->
                 FilterStore.enabled = toggle.isChecked
+                FilterStore.verboseLogging = logToggle.isChecked
 
                 if (toggle.isChecked) {
                     try { OptimizerPlugin.reSanitize(activity) } catch (_: Throwable) {}
                 } else {
                     try { PopupBlocker.clearGates(activity) } catch (_: Throwable) {}
                 }
-
                 onApply()
             }
             .setNegativeButton("Cancel", null)
-            .show()
+            .create()
+
+        dialog.show()
+        // Required so Layer 1 (generic AlertDialog catcher) never dismisses our own dialog
+        PopupBlocker.registerOwnDialog(dialog)
     }
 
     private fun findActivity(context: Context): Activity? {
